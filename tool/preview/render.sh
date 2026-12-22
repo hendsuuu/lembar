@@ -17,8 +17,10 @@ for lang in id en; do
   tool/preview/join.sh "$work/$lang" "$work/lembar-$lang.mp4"
 done
 
-cp "$work/lembar-id.mp4" docs/preview.mp4
-ffmpeg -hide_banner -loglevel error -y -i docs/preview.mp4 -vf "fps=15,scale=800:-1:flags=lanczos" \
+# GitHub only plays videos up to about 5 MB, so the README gets a 720p copy.
+ffmpeg -hide_banner -loglevel error -y -i "$work/lembar-id.mp4" -vf "scale=1280:-2:flags=lanczos" \
+  -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -an docs/preview.mp4
+ffmpeg -hide_banner -loglevel error -y -i "$work/lembar-id.mp4" -vf "fps=15,scale=800:-1:flags=lanczos" \
   -c:v libwebp_anim -quality 62 -compression_level 5 -loop 0 -an docs/preview.webp
 for name in beranda catat analitik target gelap; do
   ffmpeg -hide_banner -loglevel error -y -i "$work/lembar-$name.png" -c:v libwebp -quality 86 "docs/$name.webp"
