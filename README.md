@@ -2,9 +2,9 @@
 
 Aplikasi pencatat keuangan pribadi, dibuat dengan Flutter sebagai proyek portofolio. Semua data adalah data contoh; tidak ada server, akun, atau koneksi internet.
 
-[![Cuplikan aplikasi: tumpukan dompet, catat transaksi, grafik, dan target](docs/preview.webp)](docs/preview.mp4)
+![Cuplikan aplikasi: tumpukan dompet, catat transaksi, grafik, dan target](docs/preview.webp)
 
-[Tonton video lengkapnya](docs/preview.mp4)
+[Unduh videonya (MP4, 4 MB, tanpa suara)](docs/preview.mp4?raw=true)
 
 | Beranda dan dompet | Catat dan transaksi |
 | --- | --- |

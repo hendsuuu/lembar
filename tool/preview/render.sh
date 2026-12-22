@@ -17,7 +17,7 @@ for lang in id en; do
   tool/preview/join.sh "$work/$lang" "$work/lembar-$lang.mp4"
 done
 
-# GitHub only plays videos up to about 5 MB, so the README gets a 720p copy.
+# The README offers a 720p copy as a download, to keep the repository small.
 ffmpeg -hide_banner -loglevel error -y -i "$work/lembar-id.mp4" -vf "scale=1280:-2:flags=lanczos" \
   -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -an docs/preview.mp4
 ffmpeg -hide_banner -loglevel error -y -i "$work/lembar-id.mp4" -vf "fps=15,scale=800:-1:flags=lanczos" \
